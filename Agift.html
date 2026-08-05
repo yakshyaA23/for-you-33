@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Small gift for YOU!</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                height: 100vh;
+                height: 100dvh;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: linear-gradient(136deg, #ffe5ec 0%, #ffc2d1 100%);
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                overflow: hidden;
+                perspective: 1000px;
+            }
+            .bg-heart {
+                position: absolute;
+                color: rgba(255, 143, 171, 0.4);
+                font-size: 20px;
+                animation: floatUP 6s linear infinite;
+                bottom: -10%;
+                z-index: 1;
+                user-select: none;
+            }
+            @keyframes floatUP {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+
+                }
+                100% {
+                    transform: translateY(-110vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+            .container {
+                position: relative;
+                z-index: 10;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                width: 100%;
+                height: 100%;
+            }
+            .envelope-wrapper {
+                position: relative;
+                width: 280px;
+                height: 180px;
+                background-color: #ff8fa3;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+                cursor: pointer;
+                border-bottom-left-radius: 8px;
+                border-bottom-right-radius: 8px;
+                transition: transform 0.5s ease, opacity 0.5s ease;
+            }
+            .envelope-wrapper::before {
+                content: '';
+                position: absolute;
+                top:0;
+                z-index: 5;
+                border-left: 140px solid transparent;
+                border-right: 140px solid transparent;
+                border-top: 100px solid #ff758f;
+                transform-origin: top;
+                transition: transform 0.4s ease 0.2s;
+            }
+            .envelope-wrapper::after {
+                content:'';
+                position: absolute;
+                bottom: 0;
+                z-index: 4;
+                border-left: 140px solid #ffb3c1;
+                border-right: 140px solid #ffb3c1;
+                border-bottom: 90px solid #ffb3c1;
+                border-top: 90px solid transparent;
+                border-bottom-left-radius: 8px;
+                border-bottom-right-radius: 8px;
+            }
+            .heart-btn {
+                position: absolute;
+                top: 80px;
+                left: 125px;
+                width: 30px;
+                height: 30px;
+                background-color: #c9184a;
+                z-index: 6;
+                transform: rotate(45deg);
+                box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+                transition: transform 0.3s ease;
+            }
+            .heart-btn::before, .heart-btn::after {
+                content:'';
+                position: absolute;
+                width: 30px;
+                height: 30px;
+                background-color: #c9184a;
+                border-radius: 50%;
+            }
+            .heart-btn::before { top: -15px; left: 0;}
+            .heart-btn::after { left: -15px;top: 0;}
+            
+            .envelope-wrapper.open::before {
+                transform: rotateX(180deg);
+                z-index: 0;
+            }
+            .envelope-wrapper.open {
+                transform: translateY(100px) scale(0.2);
+                opacity: 0;
+                pointer-events: none;
+            }
+            .letter-card {
+              position: absolute;
+    width: 95%;
+    max-width: 500px;
+    
+    background: rgba(255, 255, 255, 0.85); 
+    
+    backdrop-filter: blur(8px); 
+    -webkit-backdrop-filter: blur(8px);
+    padding: 40px 30px;
+     border-radius: 24px; 
+    box-shadow: 0 20px 50px rgba(201, 24, 74, 0.15); 
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s;
+    z-index: 20;
+    pointer-events: none;
+    text-align: center;
+            }
+            .letter-card.show {
+                opacity: 1;
+                transform: scale(1);
+                pointer-events: auto;
+            }
+            .letter-card h1 {
+                color: #c9184a;
+                margin-bottom: 5px;
+                font-size: 26px;
+                font-weight: 700;
+                letter-spacing: -0.5px;
+            }
+            .rose-banner {
+                color: #ff4d6d;
+                font-size: 18px;
+                font-weight: bold;
+                margin-bottom: 15px;
+                opacity: 0;
+                transform: scale(0.5);
+                transition: all 0.5s ease 1s;
+            }
+            .rose-banner.pop {
+                opacity: 1;
+                transform: scale(1);
+            }
+            .letter-text {
+              color: #4a3e41; 
+    font-size: 16px; 
+    line-height: 1.7; 
+    max-height: 260px;    
+    overflow-y: auto;     
+    padding-right: 12px;  
+    min-height: 120px;
+    text-align: left;
+    white-space: pre-line;  
+            }
+            .cursor {
+                display: inline-block;
+                width: 2px;
+                height: 18px;
+                background-color: #c9184a;
+                margin-left: 3px;
+                animation: pulse 0.8s infinite ease-in-out;
+            }
+            @keyframes pulse {
+                0%, 100% { opacity: 1;}
+                50% { opacity: 0.2;}
+            }
+            .popping-rose {
+                position: absolute;
+                z-index: 30;
+                font-size: 40px;
+                pointer-events: none;
+                animation: burstOut 1.2s ease-out forwards;
+            }
+            @keyframes burstOut {
+                0% {
+                    transform: translate(0, 0) scale(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(var(--tw), var(--th)) scale(1.5) rotate(var(--tr));
+                    opacity: 0;
+                }
+            }
+            .letter-text::-webkit-scrollbar {
+                width:5px;
+            }
+            .letter-text::-webkit-scrollbar-track {
+                background: transparent;
+
+            }
+            .letter-text::-webkit-scrollbar-thumb {
+                background: #ffb3c1;
+                border-radius: 10px;
+            }
+            .letter-text::-webkit-scrollbar-thumb:hover {
+                background: #ff758f;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="hearts-bg"></div>
+        <div class="container" id="mainContainer">
+            <div class="envelope-wrapper" id="envelope" onclick="openLetter()">
+                <div class="heart-btn"></div>
+            </div>
+            <div class="letter-card" id="letterCard">
+                <h1 id="greeting"></h1>
+                <div class="rose-banner" id="roseBanner">🌹 ROSES just FOR YOU <33🌹</div>
+                <p class="letter-text"><span id="typedText"></span><span class="cursor" id="cursor">|</span></p>
+            </div>
+        </div>
+        
+        <script>
+            const greetingText = "Happy birthday AAYUSHA! 🎉🎂";
+            const messageText = " I wanted to create something completely unique just for you. Thank you for reading my letter providing your precious time. I am truly grateful that you considered reading my letter. I am sorry if i annoyed you sending that letter to you, but i am sorry i couldnt help myself. I know i shouldn be doing all these things know after everything that happened between us , yet i still care about you and that is an undeniable fact , so thats why even on my special day , on my own birthday i couldnt stop myself from thinking about you, it maybe my birthday today but i dedicate this day to you from my behalf this just a small gift from me , i know its weird but i couldnt gift you anything in your birthday but so i chose to send you this today. I hope you like it , i didnt have much time but i did my best to make it beautiful. i know i am not that good at coding but i somehow designed this for you pls dont mind if its bad . and sorry if a ruined your mood and your whole day by sending you this, i am sorry for everything but i am glad that i could send it to you thanks for viewing it thank you so much , and just wanted you to know that you are gorgeous and beautiful as well as a wonderful person. I am grateful that you opened it, i created it with all my heart THANK YOU once again you still mean the world to me";
+            
+            function createHearts() {
+                const bg = document.getElementById('hearts-bg');
+                const heartSymbols = ['❤️', '🌸', '✨', '💕'];
+                setInterval(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('bg-heart');
+                    heart.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                    heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                    bg.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 7000);
+                }, 300);
+            }
+
+            function spawnRoseBurst() {
+                const container = document.getElementById('mainContainer');
+                const totalRoses = i => 15; // Number of roses in the burst
+                
+                for (let i = 0; i < 15; i++) {
+                    const rose = document.createElement('div');
+                    rose.classList.add('popping-rose');
+                    rose.innerText = '🌹';
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 150 + 100; 
+                    const targetWidth = Math.cos(angle) * distance + 'px';
+                    const targetHeight = Math.sin(angle) * distance + 'px';
+                    const randomRotate = (Math.random() * 360) + 'deg';
+                    rose.style.setProperty('--tw', targetWidth);
+                    rose.style.setProperty('--th', targetHeight);
+                    rose.style.setProperty('--tr', randomRotate);
+                    
+                    container.appendChild(rose);
+                    
+                    setTimeout(() => {
+                        rose.remove();
+                    }, 1200);
+                }
+            }
+
+            function openLetter() {
+                const envelope = document.getElementById('envelope');
+                const card = document.getElementById('letterCard');
+               
+                const banner = document.getElementById('roseBanner');
+                
+                envelope.classList.add('open');
+                card.classList.add('show');
+                
+                setTimeout(() => {
+                    spawnRoseBurst();
+                    banner.classList.add('pop');
+                }, 600);
+                
+                setTimeout(() => {
+                    typeHeader();
+                }, 1400);
+            }
+
+            let headerIndex = 0;
+            function typeHeader() {
+                const titleEl = document.getElementById('greeting');
+                if (headerIndex < greetingText.length) {
+                    titleEl.innerHTML += greetingText.charAt(headerIndex);
+                    headerIndex++;
+                    setTimeout(typeHeader, 80);
+                } else {
+                    setTimeout(typeBody, 500);
+                }
+            }
+
+            let bodyIndex = 0;
+            function typeBody() {
+                const textEl = document.getElementById('typedText');
+                const cursor = document.getElementById('cursor');
+                const letterTextContainer = document.querySelector('.letter-text'); 
+                
+                if (bodyIndex < messageText.length) {
+                    textEl.innerHTML += messageText.charAt(bodyIndex);
+                    bodyIndex++;
+                    letterTextContainer.scrollTop = letterTextContainer.scrollHeight;
+                    setTimeout(typeBody, 40);
+                } else {
+                    cursor.style.animation = 'blink 0.8s infinite';
+                }
+            }
+            
+            window.onload = createHearts;
+        </script>
+    </body>
+</html>
